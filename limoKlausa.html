@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a1810" />
+  <title>Klausa Limo Service. Premium Chauffeur in Belgrade</title>
+  <meta name="description" content="A discreet, 24-hour chauffeur service in Belgrade. For arrivals that matter, business that doesn't wait, and evenings worth remembering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" />
+
+  <style>
+    :root {
+      --background: oklch(0.12 0.005 60);
+      --foreground: oklch(0.98 0.005 80);
+      --card: oklch(0.16 0.008 60);
+      --secondary: oklch(0.22 0.01 60);
+      --muted-foreground: oklch(0.7 0.01 80);
+      --border: oklch(0.25 0.01 60);
+      --gold: oklch(0.78 0.13 85);
+      --gold-foreground: oklch(0.12 0.005 60);
+      --gradient-gold: linear-gradient(135deg, oklch(0.85 0.13 90), oklch(0.7 0.14 80));
+      --gradient-hero: linear-gradient(180deg, oklch(0.08 0.005 60 / 0.6) 0%, oklch(0.08 0.005 60 / 0.85) 100%);
+      --shadow-gold: 0 10px 40px -10px oklch(0.78 0.13 85 / 0.45);
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Inter", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; font-weight: 400; line-height: 1.5; cursor: default; }
+    a, button, [role="button"], select, summary, label { cursor: pointer; }
+    input:where(:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="range"], [readonly], [disabled])),
+    textarea:not([readonly]):not([disabled]) { cursor: text; }
+    h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; font-weight: 500; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    input, select { font-family: inherit; }
+
+    .container { max-width: 80rem; margin: 0 auto; padding: 0 1.5rem; }
+    .gold { color: var(--gold); }
+    .italic-gold { color: var(--gold); font-style: italic; }
+    .ico { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+
+    .eyebrow { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .eyebrow .line { height: 1px; width: 3.5rem; background: color-mix(in oklch, var(--gold) 40%, transparent); }
+    .eyebrow .label { color: var(--gold); font-size: 0.75rem; letter-spacing: 0.35em; text-transform: uppercase; font-weight: 500; white-space: nowrap; }
+    @media (max-width: 639px) { .eyebrow .line { width: 2.5rem; } .eyebrow .label { font-size: 0.625rem; } }
+
+    .dotline { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin: 1.5rem 0; }
+    .dotline .line { height: 1px; width: 3rem; background: color-mix(in oklch, var(--gold) 40%, transparent); }
+    .dotline .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+
+    .btn-gold { display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; background: var(--gradient-gold); color: var(--gold-foreground); font-weight: 500; padding: 1rem 2rem; border-radius: 0.5rem; box-shadow: var(--shadow-gold); transition: opacity .2s; }
+    .btn-gold:hover { opacity: .9; }
+    .btn-outline { display: inline-flex; align-items: center; justify-content: center; border: 1px solid color-mix(in oklch, var(--foreground) 40%, transparent); color: var(--foreground); padding: 1rem 2rem; border-radius: 0.5rem; transition: background .2s, border-color .2s; }
+    .btn-outline:hover { background: color-mix(in oklch, var(--foreground) 10%, transparent); border-color: color-mix(in oklch, var(--foreground) 80%, transparent); }
+    .btn-link-gold { display: inline-flex; align-items: center; gap: 0.75rem; border: 1px solid color-mix(in oklch, var(--gold) 50%, transparent); color: var(--gold); font-weight: 500; padding: 0.875rem 1.75rem; border-radius: 0.5rem; transition: background .2s; }
+    .btn-link-gold:hover { background: color-mix(in oklch, var(--gold) 10%, transparent); }
+
+    header.site { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .3s, backdrop-filter .3s, border-color .3s; border-bottom: 1px solid transparent; }
+    header.site.scrolled { background: color-mix(in oklch, var(--background) 90%, transparent); backdrop-filter: blur(8px); border-bottom-color: var(--border); }
+    .header-inner { height: 5rem; display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: baseline; gap: 0.6rem; }
+    .logo .name { font-family: "DM Serif Display", Georgia, serif; font-size: 2.75rem; font-style: italic; color: var(--gold); font-weight: 400; line-height: 1; }
+    @media (max-width: 767px) { .logo .name { font-size: 2.25rem; } }
+    .logo .sub { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.3em; color: color-mix(in oklch, var(--foreground) 80%, transparent); font-weight: 500; }
+    nav.desktop { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-link { font-size: 0.875rem; font-weight: 500; color: color-mix(in oklch, var(--foreground) 80%, transparent); transition: color .2s; }
+    .nav-link:hover { color: var(--gold); }
+    .demo-badge { padding: 2px 8px; font-size: 10px; letter-spacing: 0.2em; font-weight: 600; text-transform: uppercase; border: 1px solid color-mix(in oklch, var(--gold) 40%, transparent); color: color-mix(in oklch, var(--gold) 80%, transparent); border-radius: 4px; }
+    .header-cta { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid color-mix(in oklch, var(--gold) 50%, transparent); color: var(--gold); font-size: 0.875rem; font-weight: 500; padding: 0.5rem 1rem; border-radius: 0.375rem; transition: background .2s; }
+    .header-cta:hover { background: color-mix(in oklch, var(--gold) 10%, transparent); }
+    .header-cta .pulse { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+
+    /* Language switcher */
+    .lang-wrap { position: relative; }
+    .lang-trigger { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border-radius: 0.375rem; border: 1px solid color-mix(in oklch, var(--border) 90%, transparent); background: color-mix(in oklch, var(--background) 40%, transparent); font-size: 0.875rem; font-weight: 500; color: color-mix(in oklch, var(--foreground) 90%, transparent); transition: border-color .2s; }
+    .lang-trigger:hover { border-color: color-mix(in oklch, var(--gold) 60%, transparent); }
+    .lang-trigger .chev { transition: transform .2s; }
+    .lang-trigger.open .chev { transform: rotate(180deg); }
+    .lang-menu { position: absolute; top: calc(100% + 0.5rem); right: 0; min-width: 140px; border: 1px solid var(--border); border-radius: 0.375rem; background: color-mix(in oklch, var(--background) 95%, transparent); backdrop-filter: blur(8px); overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.5); display: none; list-style: none; padding: 0; }
+    .lang-menu.open { display: block; }
+    .lang-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 0.75rem; font-size: 0.875rem; text-align: left; color: color-mix(in oklch, var(--foreground) 90%, transparent); transition: background .15s, color .15s; }
+    .lang-item:hover { background: color-mix(in oklch, var(--gold) 10%, transparent); }
+    .lang-item.active { color: var(--gold); }
+    .lang-flag { font-size: 1rem; line-height: 1; }
+    .check-icon { display: none; }
+    .lang-item.active .check-icon { display: inline-flex; }
+
+    .mobile-only { display: none; align-items: center; gap: 0.5rem; }
+    .menu-btn { padding: 0.5rem; }
+    .mobile-menu { display: none; background: color-mix(in oklch, var(--background) 95%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--border); }
+    .mobile-menu.open { display: block; }
+    .mobile-menu-inner { padding: 1.5rem 1rem; display: flex; flex-direction: column; gap: 1rem; }
+    .mobile-menu .nav-link { padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+    @media (max-width: 767px) { nav.desktop { display: none; } .mobile-only { display: flex; } header.site .container { padding: 0 1rem; } }
+
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+    .hero .overlay-1 { position: absolute; inset: 0; background: var(--gradient-hero); z-index: 1; }
+    .hero .overlay-2 { position: absolute; inset: 0; background: color-mix(in oklch, var(--background) 40%, transparent); z-index: 1; }
+
+    .hero-side-left, .hero-side-right { position: absolute; z-index: 5; color: color-mix(in oklch, var(--foreground) 50%, transparent); font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; }
+    .hero-side-left { left: 1.5rem; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+    .hero-side-left .vline { writing-mode: vertical-rl; transform: rotate(180deg); }
+    .hero-side-left .vsep { width: 1px; height: 3rem; background: color-mix(in oklch, var(--foreground) 30%, transparent); }
+    .hero-side-right { right: 1.5rem; top: 8rem; text-align: right; line-height: 1.7; }
+    @media (max-width: 1023px) { .hero-side-left, .hero-side-right { display: none; } }
+
+    .hero-content { position: relative; z-index: 2; max-width: 56rem; padding: 0 1.5rem; text-align: center; }
+    .hero-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.25rem; border: 1px solid color-mix(in oklch, var(--gold) 40%, transparent); border-radius: 999px; color: var(--gold); font-size: 0.625rem; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 2.5rem; }
+    @media (min-width: 640px) { .hero-pill { font-size: 0.75rem; } }
+    .hero-pill .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+    .hero h1 { font-size: clamp(3rem, 10vw, 9rem); line-height: 1.0; font-weight: 500; }
+    .hero h1 .accent { color: var(--gold); font-style: italic; }
+    .hero p.lead { margin-top: 2.5rem; font-size: clamp(1rem, 1.6vw, 1.125rem); color: color-mix(in oklch, var(--foreground) 80%, transparent); max-width: 40rem; margin-left: auto; margin-right: auto; line-height: 1.7; }
+    .hero .ctas { margin-top: 2.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .hero .scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; color: color-mix(in oklch, var(--foreground) 40%, transparent); font-size: 0.625rem; letter-spacing: 0.4em; text-transform: uppercase; }
+    .hero .scroll-hint .vline-bottom { width: 1px; height: 3rem; background: color-mix(in oklch, var(--foreground) 30%, transparent); }
+
+    section { padding: 6rem 0; }
+    .section-title { text-align: center; max-width: 48rem; margin: 0 auto; }
+    .section-title h2 { font-size: clamp(2.25rem, 5vw, 4rem); font-weight: 500; line-height: 1.05; }
+    .section-title .sub { margin-top: 0; font-size: clamp(0.875rem, 1.4vw, 1rem); color: var(--muted-foreground); line-height: 1.7; max-width: 36rem; margin: 0 auto; }
+
+    .why-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin-top: 3rem; padding: 1.5rem; background: color-mix(in oklch, var(--card) 40%, transparent); border: 1px solid color-mix(in oklch, var(--border) 60%, transparent); border-radius: 0.75rem; }
+    @media (max-width: 1023px) { .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 639px) { .why-grid { grid-template-columns: 1fr; } }
+    .why-card { position: relative; background: var(--card); border: 1px solid color-mix(in oklch, var(--border) 60%, transparent); border-radius: 0.5rem; padding: 1.75rem; transition: border-color .3s; }
+    .why-card:hover { border-color: color-mix(in oklch, var(--gold) 40%, transparent); }
+    .why-card .ico { color: var(--gold); margin-bottom: 1.5rem; }
+    .why-card h3 { font-family: var(--font-display); font-size: 1.375rem; font-weight: 500; margin-bottom: 0.75rem; }
+    .why-card .desc { font-size: 0.875rem; color: var(--muted-foreground); line-height: 1.6; }
+
+    .services-grid { max-width: 80rem; margin: 0 auto; padding: 0 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+    @media (max-width: 1023px) { .services-grid { grid-template-columns: 1fr; gap: 3rem; } }
+    .services-left .eyebrow { justify-content: flex-start; margin-bottom: 2rem; }
+    .services-left h2 { font-family: var(--font-display); font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 500; line-height: 1.05; }
+    .services-left .dotline { justify-content: flex-start; margin: 2rem 0; }
+    .services-left p { font-size: 1rem; color: var(--muted-foreground); line-height: 1.7; max-width: 28rem; }
+    .services-list { list-style: none; border-top: 1px solid color-mix(in oklch, var(--border) 60%, transparent); }
+    .service-row { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: start; padding: 2rem 0.75rem; border-bottom: 1px solid color-mix(in oklch, var(--border) 60%, transparent); transition: background .25s; margin: 0 -0.75rem; border-radius: 0.25rem; }
+    .service-row:hover { background: color-mix(in oklch, var(--card) 30%, transparent); }
+    .service-row .ico { color: var(--gold); margin-top: 0.25rem; }
+    .service-row h3 { font-family: var(--font-display); font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 500; margin-bottom: 0.5rem; }
+    .service-row .desc { font-size: 0.95rem; color: var(--muted-foreground); line-height: 1.6; max-width: 36rem; }
+
+    .fleet-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 3.5rem; align-items: start; }
+    @media (max-width: 1023px) { .fleet-grid { grid-template-columns: 1fr; } }
+    .fleet-hero { overflow: hidden; border-radius: 0.5rem; border: 1px solid color-mix(in oklch, var(--border) 60%, transparent); background: var(--card); display: flex; flex-direction: column; }
+    .fleet-hero .img-wrap { position: relative; aspect-ratio: 16/12; overflow: hidden; background: var(--secondary); }
+    .fleet-hero img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s; }
+    .fleet-hero:hover img { transform: scale(1.05); }
+    .fleet-hero .tag { position: absolute; top: 1.25rem; left: 1.5rem; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: color-mix(in oklch, var(--gold) 90%, transparent); }
+    .fleet-hero .info { padding: 1.5rem; }
+    .fleet-hero h3 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 500; margin-bottom: 0.5rem; }
+    .fleet-hero .desc { font-size: 0.875rem; color: var(--muted-foreground); max-width: 28rem; line-height: 1.6; margin-bottom: 1rem; }
+    .fleet-hero .hero-pax { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--muted-foreground); border-top: 1px solid color-mix(in oklch, var(--border) 60%, transparent); padding-top: 1rem; }
+    .fleet-side { display: grid; grid-template-rows: 1fr 1fr 1fr; gap: 1.25rem; }
+    .fleet-card { display: grid; grid-template-columns: 40% 1fr; overflow: hidden; border-radius: 0.5rem; border: 1px solid color-mix(in oklch, var(--border) 60%, transparent); background: var(--card); }
+    .fleet-card .img-wrap { overflow: hidden; background: var(--secondary); }
+    .fleet-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s; }
+    .fleet-card:hover img { transform: scale(1.05); }
+    .fleet-card .info { padding: 1.25rem; display: flex; flex-direction: column; justify-content: center; }
+    .fleet-card h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; margin-bottom: 0.5rem; }
+    .fleet-card .desc { font-size: 0.875rem; color: var(--muted-foreground); margin-bottom: 0.75rem; line-height: 1.5; }
+    .fleet-card .pax { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--muted-foreground); }
+
+    .rates-wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
+    .rates-list { list-style: none; border-top: 1px solid color-mix(in oklch, var(--border) 60%, transparent); border-bottom: 1px solid color-mix(in oklch, var(--border) 60%, transparent); margin-top: 3.5rem; }
+    .rate-row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 1.25rem; padding: 1.75rem 0.75rem; border-bottom: 1px solid color-mix(in oklch, var(--border) 60%, transparent); transition: background .25s; margin: 0 -0.75rem; border-radius: 0.25rem; }
+    .rate-row:last-child { border-bottom: none; }
+    .rate-row:hover { background: color-mix(in oklch, var(--card) 30%, transparent); }
+    .rate-mid { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1rem; }
+    .rate-name { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: clamp(1.5rem, 2.8vw, 2.25rem); color: var(--foreground); }
+    .rate-sub { font-family: var(--font-display); font-style: italic; font-size: clamp(1rem, 1.6vw, 1.25rem); color: var(--muted-foreground); }
+    .rate-price { display: inline-flex; align-items: baseline; gap: 0.125rem; font-family: var(--font-display); color: var(--gold); white-space: nowrap; }
+    .rate-price .amount { font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 500; }
+    .rate-price .unit { font-size: 0.95rem; }
+    .rate-disclaimer { text-align: center; font-size: 0.8125rem; font-style: italic; color: color-mix(in oklch, var(--muted-foreground) 75%, transparent); margin: 3rem auto 0; max-width: 48rem; line-height: 1.6; }
+    .rates-cta { text-align: center; margin-top: 2.5rem; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; margin-top: 3rem; }
+    @media (max-width: 1023px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+    .gallery-item { position: relative; overflow: hidden; border-radius: 0.5rem; aspect-ratio: 1 / 1; }
+    .gallery-item.feature { grid-column: span 2; grid-row: span 2; }
+    @media (max-width: 1023px) { .gallery-item.feature { grid-column: span 2; grid-row: auto; aspect-ratio: 2 / 1; } }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s; }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-item::after { content: ""; position: absolute; inset: 0; background: color-mix(in oklch, var(--background) 20%, transparent); transition: background .3s; }
+    .gallery-item:hover::after { background: transparent; }
+
+    .trusted-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.25rem; margin-top: 5rem; }
+    @media (max-width: 767px) { .trusted-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } }
+    .trusted-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.75rem; padding: 3rem 1rem; text-align: center; border-radius: 0.5rem; transition: background .25s; }
+    .trusted-item:hover { background: color-mix(in oklch, var(--card) 30%, transparent); }
+    .trusted-item .ico { color: var(--gold); }
+    .trusted-item .label { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.625rem; line-height: 1.2; color: color-mix(in oklch, var(--foreground) 90%, transparent); }
+    @media (max-width: 639px) { .trusted-item .label { font-size: 1.375rem; } }
+
+    .quote-section { position: relative; overflow: hidden; }
+    .quote-glow { position: absolute; top: 0; right: 0; width: 24rem; height: 24rem; background: var(--gold); filter: blur(80px); opacity: 0.03; border-radius: 50%; pointer-events: none; }
+    .quote-wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; position: relative; }
+    .quote-form { background: color-mix(in oklch, var(--card) 40%, transparent); border: 1px solid color-mix(in oklch, var(--border) 60%, transparent); border-radius: 0.75rem; padding: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.5rem; row-gap: 1.75rem; margin-top: 3rem; }
+    @media (max-width: 639px) { .quote-form { grid-template-columns: 1fr; padding: 1.5rem; column-gap: 0; } }
+    .field-label { display: block; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted-foreground); margin-bottom: 0.75rem; }
+    .field-input, .field-select { width: 100%; background: transparent; border: none; border-bottom: 1px solid color-mix(in oklch, var(--border) 80%, transparent); padding: 0.5rem 0; color: var(--foreground); font-size: 0.9375rem; transition: border-color .2s; }
+    .field-input::placeholder { color: color-mix(in oklch, var(--muted-foreground) 60%, transparent); }
+    .field-input:focus, .field-select:focus { outline: none; border-color: var(--gold); }
+    .field-select { appearance: none; cursor: pointer; padding-right: 1.5rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a8985b' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 4px center; }
+    .field-select option { background: var(--background); color: var(--foreground); }
+    .field-full { grid-column: 1 / -1; }
+    .submit-row { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; margin-top: 0.5rem; }
+    @media (min-width: 640px) { .submit-row { flex-direction: row; gap: 1.5rem; } }
+    .submit-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; background: var(--gradient-gold); color: var(--gold-foreground); font-weight: 500; padding: 1rem 2rem; border-radius: 0.5rem; box-shadow: var(--shadow-gold); transition: opacity .2s; min-width: 280px; }
+    .submit-btn:hover { opacity: .9; }
+    .or-call { font-size: 0.8125rem; letter-spacing: 0.15em; text-transform: uppercase; color: color-mix(in oklch, var(--muted-foreground) 80%, transparent); }
+    .or-call a { color: var(--foreground); transition: color .2s; }
+    .or-call a:hover { color: var(--gold); }
+    .success-card { background: color-mix(in oklch, var(--card) 60%, transparent); border: 1px solid color-mix(in oklch, var(--gold) 40%, transparent); border-radius: 0.75rem; padding: 3rem; text-align: center; max-width: 40rem; margin: 3rem auto 0; }
+    .success-card .check-bubble { display: inline-flex; align-items: center; justify-content: center; width: 4rem; height: 4rem; border-radius: 50%; background: color-mix(in oklch, var(--gold) 15%, transparent); border: 1px solid color-mix(in oklch, var(--gold) 40%, transparent); color: var(--gold); margin-bottom: 1.25rem; }
+    .success-card h3 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 500; margin-bottom: 0.5rem; }
+    .success-card .body { color: var(--muted-foreground); }
+    .success-card .again { margin-top: 1.5rem; color: var(--gold); font-size: 0.875rem; }
+    .success-card .again:hover { text-decoration: underline; }
+
+    footer.site { background: var(--background); border-top: 1px solid color-mix(in oklch, var(--border) 60%, transparent); padding: 4rem 0 2rem; }
+    .footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; padding: 0 1.5rem; max-width: 80rem; margin: 0 auto; }
+    @media (max-width: 767px) { .footer-grid { grid-template-columns: 1fr; } }
+    .footer-logo { display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 1.25rem; }
+    .footer-logo .name { font-family: "DM Serif Display", Georgia, serif; font-size: 2.25rem; font-style: italic; color: var(--gold); font-weight: 400; line-height: 1; }
+    .footer-logo .sub { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.3em; color: color-mix(in oklch, var(--foreground) 80%, transparent); font-weight: 500; }
+    .footer-tagline { font-size: 0.875rem; color: var(--muted-foreground); line-height: 1.6; max-width: 24rem; }
+    .footer-heading { font-size: 10px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--muted-foreground); margin-bottom: 1.25rem; }
+    .footer-list { list-style: none; }
+    .footer-list li { display: flex; align-items: center; gap: 0.75rem; color: color-mix(in oklch, var(--foreground) 85%, transparent); font-size: 0.875rem; margin-bottom: 0.875rem; }
+    .footer-list a:hover { color: var(--gold); }
+    .social-row { display: flex; gap: 0.75rem; }
+    .social-row a { width: 2.5rem; height: 2.5rem; border-radius: 0.375rem; border: 1px solid color-mix(in oklch, var(--border) 80%, transparent); display: inline-flex; align-items: center; justify-content: center; transition: border-color .2s, color .2s; }
+    .social-row a:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-copy { max-width: 80rem; margin: 3rem auto 0; padding: 1.5rem 1.5rem 0; border-top: 1px solid color-mix(in oklch, var(--border) 60%, transparent); display: flex; flex-direction: column; align-items: center; gap: 0.75rem; font-size: 10px; text-transform: uppercase; letter-spacing: 0.3em; color: var(--muted-foreground); }
+    @media (min-width: 640px) { .footer-copy { flex-direction: row; justify-content: space-between; } }
+  </style>
+</head>
+<body>
+
+<header class="site" id="siteHeader">
+  <div class="container header-inner">
+    <a href="#top" class="logo">
+      <span class="name">Klausa</span>
+      <span class="sub">Limo Service</span>
+    </a>
+    <nav class="desktop">
+      <a href="#services" class="nav-link" data-t="nav.services">Services</a>
+      <a href="#fleet" class="nav-link" data-t="nav.fleet">Fleet</a>
+      <a href="#gallery" class="nav-link" data-t="nav.gallery">Gallery</a>
+      <a href="#contact" class="nav-link" data-t="nav.contact">Contact</a>
+
+      <div class="lang-wrap">
+        <button class="lang-trigger" id="langTrigger" aria-haspopup="listbox">
+          <span id="langCurrentFlag" class="lang-flag">🇬🇧</span>
+          <span id="langCurrentLabel">EN</span>
+          <svg class="ico chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <ul class="lang-menu" id="langMenu" role="listbox"></ul>
+      </div>
+
+      <a href="#contact" class="header-cta"><span data-t="nav.bookNow">Book Now</span> <span class="pulse"></span></a>
+      <span class="demo-badge" data-t="nav.demo">Demo</span>
+    </nav>
+    <div class="mobile-only">
+      <div class="lang-wrap">
+        <button class="lang-trigger" id="langTriggerMobile" aria-haspopup="listbox">
+          <span id="langCurrentFlagMobile" class="lang-flag">🇬🇧</span>
+          <span id="langCurrentLabelMobile">EN</span>
+          <svg class="ico chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <ul class="lang-menu" id="langMenuMobile" role="listbox"></ul>
+      </div>
+      <span class="demo-badge" data-t="nav.demo">Demo</span>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">
+        <svg id="menuIcon" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:24px;height:24px;"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-inner">
+      <a href="#services" class="nav-link mob-close" data-t="nav.services">Services</a>
+      <a href="#fleet" class="nav-link mob-close" data-t="nav.fleet">Fleet</a>
+      <a href="#gallery" class="nav-link mob-close" data-t="nav.gallery">Gallery</a>
+      <a href="#contact" class="nav-link mob-close" data-t="nav.contact">Contact</a>
+      <a href="#contact" class="header-cta mob-close" style="justify-content:center; margin-top: 0.5rem;"><span data-t="nav.bookNow">Book Now</span> <span class="pulse"></span></a>
+    </div>
+  </div>
+</header>
+
+<section id="top" class="hero">
+  <img class="bg" src="./src/assets/hero-bmw.jpg" alt="White BMW 5 Series in Belgrade at night" />
+  <div class="overlay-1"></div>
+  <div class="overlay-2"></div>
+
+  <div class="hero-side-left">
+    <span class="vsep"></span>
+    <span class="vline" data-t="hero.sideLeft">Belgrade · Est. 2003</span>
+  </div>
+  <div class="hero-side-right">
+    <div>44°51'N · 20°24'E</div>
+    <div style="margin-top:0.5rem;" data-t="hero.chauffeurNo">Chauffeur No. 1</div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-pill"><span data-t="hero.pill">Premium Chauffeur · Belgrade</span></div>
+    <h1 data-tt="hero.title">Arrive in <span class="accent">Style.</span></h1>
+    <p class="lead" data-t="hero.subtitle">A discreet, 24-hour chauffeur service in Belgrade, for arrivals that matter, business that doesn't wait, and evenings worth remembering.</p>
+    <div class="ctas">
+      <a href="#contact" class="btn-gold"><span data-t="hero.reserveCta">Reserve a Chauffeur</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:18px;height:18px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <a href="#services" class="btn-outline" data-t="hero.ourServices">Our Services</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span data-t="hero.scroll">Scroll</span>
+    <span class="vline-bottom"></span>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title">
+      <div class="eyebrow"><span class="line"></span><span class="label" data-t="whyUs.eyebrow">Why Choose Us</span><span class="line"></span></div>
+      <h2 data-tt="whyUs.title">A Standard, <span class="italic-gold">Quietly</span> Kept.</h2>
+      <div class="dotline"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+    </div>
+    <div class="why-grid" id="whyGrid"></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="services-grid">
+    <div class="services-left">
+      <div class="eyebrow"><span class="line"></span><span class="label" data-t="services.eyebrow">Our Services</span><span class="line"></span></div>
+      <h2 data-tt="services.title">Crafted for every <span class="italic-gold">occasion.</span></h2>
+      <div class="dotline"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+      <p data-t="services.lede">Whether arriving from abroad, closing a deal, or marking a once-in-a-lifetime evening, the same composed, attentive service.</p>
+    </div>
+    <ul class="services-list" id="servicesList"></ul>
+  </div>
+</section>
+
+<section id="fleet">
+  <div class="container">
+    <div class="section-title">
+      <div class="eyebrow"><span class="line"></span><span class="label" data-t="fleet.eyebrow">The Fleet</span><span class="line"></span></div>
+      <h2 data-tt="fleet.title">A vehicle for <span class="italic-gold">every</span> journey.</h2>
+      <div class="dotline"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+      <p class="sub" data-t="fleet.subtitle">Each car is meticulously maintained and presented in showroom condition, driven by chauffeurs trained, not assigned.</p>
+    </div>
+    <div class="fleet-grid">
+      <div class="fleet-hero" id="fleetHero"></div>
+      <div class="fleet-side" id="fleetSide"></div>
+    </div>
+  </div>
+</section>
+
+<section id="rates">
+  <div class="rates-wrap">
+    <div class="section-title">
+      <div class="eyebrow"><span class="line"></span><span class="label" data-t="rates.eyebrow">Indicative Rates</span><span class="line"></span></div>
+      <h2 data-tt="rates.title"><span class="italic-gold">Transparent</span>, to the kilometre.</h2>
+      <div class="dotline"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+      <p class="sub" data-t="rates.subtitle">Starting prices in EUR per vehicle, no hidden fees. Final quote reflects schedule, vehicle class, and party size.</p>
+    </div>
+    <ul class="rates-list" id="ratesList"></ul>
+    <p class="rate-disclaimer" data-t="rates.disclaimer"></p>
+    <div class="rates-cta"><a href="#contact" class="btn-link-gold"><span data-t="rates.cta">Request a Custom Quote</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:18px;height:18px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </a></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <div class="section-title">
+      <div class="eyebrow"><span class="line"></span><span class="label" data-t="gallery.eyebrow">Gallery</span><span class="line"></span></div>
+      <h2 data-tt="gallery.title">Moments of <span class="italic-gold">excellence.</span></h2>
+      <div class="dotline"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item feature"><img src="./src/assets/gallery-bmw-white.jpg" alt="Gallery 1" loading="lazy" /></div>
+      <div class="gallery-item"><img src="./src/assets/gallery-1.jpg" alt="Gallery 2" loading="lazy" /></div>
+      <div class="gallery-item"><img src="./src/assets/gallery-3.jpg" alt="Gallery 3" loading="lazy" /></div>
+      <div class="gallery-item"><img src="./src/assets/gallery-skoda.jpg" alt="Gallery 4" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="eyebrow"><span class="line"></span><span class="label" data-t="trustedBy.eyebrow">Trusted Across Belgrade</span><span class="line"></span></div>
+    <div class="trusted-grid" id="trustedGrid"></div>
+  </div>
+</section>
+
+<section id="contact" class="quote-section">
+  <div class="quote-glow"></div>
+  <div class="quote-wrap">
+    <div class="section-title">
+      <div class="eyebrow"><span class="line"></span><span class="label" data-t="quote.eyebrow">Reservation</span><span class="line"></span></div>
+      <h2 data-tt="quote.title">Reserve <span class="italic-gold">your</span> chauffeur.</h2>
+      <div class="dotline"><span class="line"></span><span class="dot"></span><span class="line"></span></div>
+      <p class="sub" data-t="quote.subtitle">Tell us about your trip. We'll respond within the hour, every hour.</p>
+    </div>
+    <div id="quoteState"></div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo"><span class="name">Klausa</span><span class="sub">Limo Service</span></div>
+      <p class="footer-tagline" data-t="footer.tagline">A discreet chauffeur service in Belgrade. Owned and driven by Saša Klausa, with more than thirty years behind the wheel.</p>
+    </div>
+    <div>
+      <h4 class="footer-heading" data-t="footer.contact">Contact</h4>
+      <ul class="footer-list">
+        <li><svg class="ico gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+381111234567">+381 11 123 4567</a></li>
+        <li><svg class="ico gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:klausa.limo@gmail.com">klausa.limo@gmail.com</a></li>
+        <li><svg class="ico gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-t="footer.location">Belgrade, Serbia</span></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-heading" data-t="footer.follow">Follow</h4>
+      <div class="social-row">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copy">
+    <div data-t="footer.copyright">© 2026 Klausa Limo Service</div>
+    <div>Belgrade · 44°51'N · 20°24'E</div>
+  </div>
+</footer>
+
+<script>
+const LANGS = [
+  { code: "en", label: "EN", flag: "🇬🇧" },
+  { code: "sr", label: "SR", flag: "🇷🇸" },
+  { code: "ru", label: "RU", flag: "🇷🇺" },
+];
+const STORAGE_KEY = "klausa.lang";
+
+const T = {
+  en: {
+    nav: { services: "Services", fleet: "Fleet", gallery: "Gallery", contact: "Contact", bookNow: "Book Now", demo: "Demo", toggleMenu: "Toggle menu" },
+    hero: { sideLeft: "Belgrade · Est. 2003", chauffeurNo: "Chauffeur No. 1", pill: "Premium Chauffeur · Belgrade", title: "Arrive in [Style.]", subtitle: "A discreet, 24-hour chauffeur service in Belgrade, for arrivals that matter, business that doesn't wait, and evenings worth remembering.", reserveCta: "Reserve a Chauffeur", ourServices: "Our Services", scroll: "Scroll" },
+    whyUs: { eyebrow: "Why Choose Us", title: "A Standard, [Quietly] Kept.", items: [
+      { icon: "award", title: "Over 20 Years of Experience", desc: "A trusted name in Belgrade since the early 2000s." },
+      { icon: "userCheck", title: "Professional Drivers", desc: "Discreet, multilingual, and always punctual." },
+      { icon: "clock", title: "24/7 Availability", desc: "Reachable any time, any day of the year." },
+      { icon: "shieldCheck", title: "No Hidden Fees", desc: "Transparent pricing, no surprises at the end." },
+    ]},
+    services: { eyebrow: "Our Services", title: "Crafted for every [occasion.]", lede: "Whether arriving from abroad, closing a deal, or marking a once-in-a-lifetime evening, the same composed, attentive service.", items: [
+      { icon: "plane", title: "Airport Transfer", desc: "Reliable, on-time pickups and drop-offs at Nikola Tesla Airport and beyond." },
+      { icon: "briefcase", title: "Corporate Travel", desc: "Executive transport for meetings, conferences, and business roadshows." },
+      { icon: "sparkles", title: "Special Events", desc: "Weddings, anniversaries, and VIP occasions deserving of a grand entrance." },
+      { icon: "mapPin", title: "City Tours", desc: "Discover Belgrade in comfort with a knowledgeable local chauffeur." },
+      { icon: "route", title: "Point to Point Ride", desc: "A direct transfer from one address to another, in the city or beyond." },
+    ]},
+    fleet: { eyebrow: "The Fleet", title: "A vehicle for [every] journey.", subtitle: "Each car is meticulously maintained and presented in showroom condition, driven by chauffeurs trained, not assigned.", flagshipTag: "Flagship", upTo: "Up to {n} passengers", items: [
+      { name: "BMW 5 Series", desc: "Flagship executive sedan. The flagship sedan, used for our most important arrivals.", pax: 3, img: "./src/assets/fleet-bmw.jpg" },
+      { name: "Audi A6", desc: "Refined business class", pax: 3, img: "./src/assets/fleet-audi.jpg" },
+      { name: "Mercedes V-Class", desc: "Luxury minivan for groups", pax: 7, img: "./src/assets/fleet-mercedes.jpg" },
+      { name: "Škoda Superb", desc: "Comfortable everyday class", pax: 3, img: "./src/assets/fleet-skoda.jpg" },
+    ]},
+    rates: { eyebrow: "Indicative Rates", title: "[Transparent], to the kilometre.", subtitle: "Starting prices in EUR per vehicle, no hidden fees. Final quote reflects schedule, vehicle class, and party size.", disclaimer: "Rates are starting prices per vehicle and may vary by vehicle class, schedule, waiting time, and number of passengers. Contact us for an exact quote.", cta: "Request a Custom Quote", items: [
+      { name: "Airport Transfer", price: "€35" },
+      { name: "Per Hour", sub: "min. 3 hours", price: "€30", unit: "/hour" },
+      { name: "Car Day", sub: "incl. 200 km & 10h", price: "€200" },
+      { name: "Half Car Day", sub: "incl. 100 km & 6h", price: "€170" },
+      { name: "Business Trip", price: "€1.20", unit: "/km" },
+      { name: "Waiting Time", sub: "outside Belgrade", price: "€10", unit: "/hour" },
+    ]},
+    gallery: { eyebrow: "Gallery", title: "Moments of [excellence.]" },
+    trustedBy: { eyebrow: "Trusted Across Belgrade", items: [
+      { icon: "hotel", label: "Luxury Hotels" },
+      { icon: "planeIndustry", label: "Corporate Travel" },
+      { icon: "package", label: "Logistics Partners" },
+      { icon: "landmark", label: "Diplomatic & Government" },
+    ]},
+    quote: { eyebrow: "Reservation", title: "Reserve [your] chauffeur.", subtitle: "Tell us about your trip. We'll respond within the hour, every hour.", send: "Send Inquiry", orCall: "Or call", datePlaceholder: "DD / MM / YYYY",
+      fields: { name: "Name", email: "Email", phone: "Phone", pax: "Passengers", from: "Pickup", to: "Destination", date: "Date" },
+      receivedTitle: "Inquiry Received", receivedBody: "Thank you. We'll get back to you shortly to confirm your reservation.", sendAnother: "Send another inquiry" },
+    footer: { tagline: "A discreet chauffeur service in Belgrade. Owned and driven by Saša Klausa, with more than thirty years behind the wheel.", contact: "Contact", follow: "Follow", location: "Belgrade, Serbia", copyright: "© 2026 Klausa Limo Service" },
+    languageSwitcher: { label: "Language" },
+  },
+  sr: {
+    nav: { services: "Usluge", fleet: "Vozni park", gallery: "Galerija", contact: "Kontakt", bookNow: "Rezerviši", demo: "Demo", toggleMenu: "Otvori meni" },
+    hero: { sideLeft: "Beograd · Od 2003.", chauffeurNo: "Šofer No. 1", pill: "Premium šofer · Beograd", title: "Stignite sa [stilom.]", subtitle: "Diskretan šofer servis u Beogradu, 24 sata dnevno, za dolaske koji znače, poslove koji ne čekaju, i večeri vredne sećanja.", reserveCta: "Rezerviši šofera", ourServices: "Naše usluge", scroll: "Skroluj" },
+    whyUs: { eyebrow: "Zašto baš mi", title: "Standard, [tiho] čuvan.", items: [
+      { icon: "award", title: "Preko 20 godina iskustva", desc: "Pouzdano ime u Beogradu od ranih 2000-ih." },
+      { icon: "userCheck", title: "Profesionalni vozači", desc: "Diskretni, govore više jezika i uvek tačni." },
+      { icon: "clock", title: "Dostupnost 24/7", desc: "Dostupni u svako doba, svakog dana u godini." },
+      { icon: "shieldCheck", title: "Bez skrivenih troškova", desc: "Transparentne cene, bez iznenađenja na kraju." },
+    ]},
+    services: { eyebrow: "Naše usluge", title: "Stvoreno za svaku [priliku.]", lede: "Bilo da stižete iz inostranstva, zatvarate posao, ili obeležavate veče za pamćenje, ista pribrana, pažljiva usluga.", items: [
+      { icon: "plane", title: "Aerodromski transfer", desc: "Pouzdano i tačno preuzimanje i prevoz do aerodroma Nikola Tesla i šire." },
+      { icon: "briefcase", title: "Korporativna putovanja", desc: "Egzekutivni prevoz za sastanke, konferencije i poslovne ture." },
+      { icon: "sparkles", title: "Posebne prilike", desc: "Venčanja, godišnjice i VIP događaji vredni velikog ulaska." },
+      { icon: "mapPin", title: "Razgledanje grada", desc: "Otkrijte Beograd udobno, uz lokalnog vozača koji poznaje grad." },
+      { icon: "route", title: "Vožnja od tačke do tačke", desc: "Direktan prevoz sa jedne adrese na drugu, u gradu ili šire." },
+    ]},
+    fleet: { eyebrow: "Naš vozni park", title: "Vozilo za svako [putovanje.]", subtitle: "Svaki automobil je pažljivo održavan i izgleda kao iz salona, vozi ga školovan šofer, ne dodeljen.", flagshipTag: "Predvodnik", upTo: "Do {n} putnika", items: [
+      { name: "BMW serija 5", desc: "Vrhunska poslovna limuzina. Predvodnik flote, za naše najvažnije dolaske.", pax: 3, img: "./src/assets/fleet-bmw.jpg" },
+      { name: "Audi A6", desc: "Profinjena poslovna klasa", pax: 3, img: "./src/assets/fleet-audi.jpg" },
+      { name: "Mercedes V-Class", desc: "Luksuzni minivan za grupe", pax: 7, img: "./src/assets/fleet-mercedes.jpg" },
+      { name: "Škoda Superb", desc: "Udobna svakodnevna klasa", pax: 3, img: "./src/assets/fleet-skoda.jpg" },
+    ]},
+    rates: { eyebrow: "Indikativne cene", title: "[Transparentno], do kilometra.", subtitle: "Početne cene u EUR po vozilu, bez skrivenih troškova. Konačna ponuda zavisi od rasporeda, klase vozila i broja putnika.", disclaimer: "Cene su početne po vozilu i mogu se razlikovati u zavisnosti od klase vozila, rasporeda, vremena čekanja i broja putnika. Kontaktirajte nas za tačnu ponudu.", cta: "Zatraži ponudu", items: [
+      { name: "Aerodromski transfer", price: "€35" },
+      { name: "Po satu", sub: "min. 3 sata", price: "€30", unit: "/sat" },
+      { name: "Ceo dan", sub: "uklj. 200 km i 10h", price: "€200" },
+      { name: "Pola dana", sub: "uklj. 100 km i 6h", price: "€170" },
+      { name: "Poslovni put", price: "€1.20", unit: "/km" },
+      { name: "Vreme čekanja", sub: "van Beograda", price: "€10", unit: "/sat" },
+    ]},
+    gallery: { eyebrow: "Galerija", title: "Trenuci [izvrsnosti.]" },
+    trustedBy: { eyebrow: "Veruju nam širom Beograda", items: [
+      { icon: "hotel", label: "Luksuzni hoteli" },
+      { icon: "planeIndustry", label: "Korporativna putovanja" },
+      { icon: "package", label: "Logistički partneri" },
+      { icon: "landmark", label: "Diplomatija i državne institucije" },
+    ]},
+    quote: { eyebrow: "Rezervacija", title: "Rezerviši [svog] šofera.", subtitle: "Recite nam o putovanju. Javljamo se u roku od sata, svakog sata.", send: "Pošalji upit", orCall: "Ili pozovi", datePlaceholder: "DD / MM / GGGG",
+      fields: { name: "Ime", email: "Email", phone: "Telefon", pax: "Broj putnika", from: "Mesto polaska", to: "Destinacija", date: "Datum" },
+      receivedTitle: "Upit primljen", receivedBody: "Hvala vam. Javićemo vam se uskoro da potvrdimo rezervaciju.", sendAnother: "Pošalji još jedan upit" },
+    footer: { tagline: "Diskretan šofer servis u Beogradu. U vlasništvu i pod upravom Saše Klause, preko trideset godina iza volana.", contact: "Kontakt", follow: "Pratite nas", location: "Beograd, Srbija", copyright: "© 2026 Klausa Limo Service" },
+    languageSwitcher: { label: "Jezik" },
+  },
+  ru: {
+    nav: { services: "Услуги", fleet: "Автопарк", gallery: "Галерея", contact: "Контакты", bookNow: "Заказать", demo: "Демо", toggleMenu: "Открыть меню" },
+    hero: { sideLeft: "Белград · С 2003 года", chauffeurNo: "Шофёр No. 1", pill: "Премиум-шофёр · Белград", title: "Прибывайте [со стилем.]", subtitle: "Деликатный шофёр-сервис в Белграде, круглосуточно, для прибытий, которые важны, дел, которые не ждут, и вечеров, достойных памяти.", reserveCta: "Заказать шофёра", ourServices: "Наши услуги", scroll: "Прокрутите" },
+    whyUs: { eyebrow: "Почему мы", title: "Стандарт, [тихо] сохранён.", items: [
+      { icon: "award", title: "Более 20 лет опыта", desc: "Надёжное имя в Белграде с начала 2000-х." },
+      { icon: "userCheck", title: "Профессиональные водители", desc: "Деликатные, говорят на нескольких языках и всегда пунктуальны." },
+      { icon: "clock", title: "Доступность 24/7", desc: "На связи в любое время, в любой день года." },
+      { icon: "shieldCheck", title: "Без скрытых платежей", desc: "Прозрачные цены, никаких сюрпризов в конце." },
+    ]},
+    services: { eyebrow: "Наши услуги", title: "Создано для каждого [случая.]", lede: "Прилетели из-за границы, заключаете сделку или отмечаете незабываемый вечер, тот же спокойный, внимательный сервис.", items: [
+      { icon: "plane", title: "Трансфер в аэропорт", desc: "Надёжная и пунктуальная подача и встреча в аэропорту Никола Тесла и не только." },
+      { icon: "briefcase", title: "Корпоративные поездки", desc: "Представительский транспорт для встреч, конференций и бизнес-туров." },
+      { icon: "sparkles", title: "Особые события", desc: "Свадьбы, юбилеи и VIP-мероприятия, достойные эффектного появления." },
+      { icon: "mapPin", title: "Экскурсии по городу", desc: "Откройте Белград с комфортом и знающим местным водителем." },
+      { icon: "route", title: "Поездка от точки до точки", desc: "Прямой трансфер с одного адреса на другой, в городе и за его пределами." },
+    ]},
+    fleet: { eyebrow: "Наш автопарк", title: "Машина для каждой [поездки.]", subtitle: "Каждый автомобиль тщательно обслуживается и выглядит как из салона, за рулём обученный шофёр, не назначенный.", flagshipTag: "Флагман", upTo: "До {n} пассажиров", items: [
+      { name: "BMW 5 серии", desc: "Флагманский представительский седан. Флагман автопарка, для самых важных прибытий.", pax: 3, img: "./src/assets/fleet-bmw.jpg" },
+      { name: "Audi A6", desc: "Утончённый бизнес-класс", pax: 3, img: "./src/assets/fleet-audi.jpg" },
+      { name: "Mercedes V-Class", desc: "Люксовый минивэн для группы", pax: 7, img: "./src/assets/fleet-mercedes.jpg" },
+      { name: "Škoda Superb", desc: "Удобный повседневный класс", pax: 3, img: "./src/assets/fleet-skoda.jpg" },
+    ]},
+    rates: { eyebrow: "Ориентировочные тарифы", title: "[Прозрачно], за километр.", subtitle: "Стартовые цены в EUR за автомобиль, без скрытых платежей. Окончательная стоимость зависит от расписания, класса машины и числа пассажиров.", disclaimer: "Указаны стартовые цены за автомобиль; они могут меняться в зависимости от класса машины, расписания, времени ожидания и числа пассажиров. Свяжитесь с нами для точного расчёта.", cta: "Запросить расчёт", items: [
+      { name: "Трансфер в аэропорт", price: "€35" },
+      { name: "Почасовая", sub: "мин. 3 часа", price: "€30", unit: "/час" },
+      { name: "День аренды", sub: "вкл. 200 км и 10 ч", price: "€200" },
+      { name: "Полдня аренды", sub: "вкл. 100 км и 6 ч", price: "€170" },
+      { name: "Деловая поездка", price: "€1.20", unit: "/км" },
+      { name: "Время ожидания", sub: "вне Белграда", price: "€10", unit: "/час" },
+    ]},
+    gallery: { eyebrow: "Галерея", title: "Моменты [совершенства.]" },
+    trustedBy: { eyebrow: "Нам доверяют в Белграде", items: [
+      { icon: "hotel", label: "Люксовые отели" },
+      { icon: "planeIndustry", label: "Корпоративные поездки" },
+      { icon: "package", label: "Логистические партнёры" },
+      { icon: "landmark", label: "Дипломатия и госструктуры" },
+    ]},
+    quote: { eyebrow: "Бронирование", title: "Закажите [своего] шофёра.", subtitle: "Расскажите о поездке. Ответим в течение часа, каждый час.", send: "Отправить заявку", orCall: "Или позвоните", datePlaceholder: "ДД / ММ / ГГГГ",
+      fields: { name: "Имя", email: "Email", phone: "Телефон", pax: "Пассажиры", from: "Подача", to: "Направление", date: "Дата" },
+      receivedTitle: "Заявка получена", receivedBody: "Спасибо. Мы скоро свяжемся с вами, чтобы подтвердить бронирование.", sendAnother: "Отправить ещё одну заявку" },
+    footer: { tagline: "Деликатный шофёр-сервис в Белграде. Владелец и руководитель Саша Клауса, более тридцати лет за рулём.", contact: "Контакты", follow: "Соцсети", location: "Белград, Сербия", copyright: "© 2026 Klausa Limo Service" },
+    languageSwitcher: { label: "Язык" },
+  }
+};
+
+const ICONS = {
+  award: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+  userCheck: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>',
+  clock: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  shieldCheck: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
+  plane: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>',
+  briefcase: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+  sparkles: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>',
+  mapPin: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  route: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px;"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>',
+  users: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px;"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  hotel: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:64px;height:64px;"><path d="M3 22v-3h18v3M3 19V5a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v14M7 8h.01M7 12h.01M11 8h.01M11 12h.01M15 8h.01M15 12h.01"/></svg>',
+  package: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:64px;height:64px;"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>',
+  landmark: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:64px;height:64px;"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>',
+  planeIndustry: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" style="width:64px;height:64px;"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>',
+  arrowRight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><polyline points="20 6 9 17 4 12"/></svg>',
+  checkBig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:32px;height:32px;"><polyline points="20 6 9 17 4 12"/></svg>',
+  close: '<svg id="menuIcon" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:24px;height:24px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+  menu: '<svg id="menuIcon" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:24px;height:24px;"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
+};
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function renderTitle(template) {
+  const m = String(template).match(/^([\s\S]*?)\[([^\]]+)\]([\s\S]*)$/);
+  if (!m) return escapeHtml(template);
+  return escapeHtml(m[1]) + '<span class="italic-gold">' + escapeHtml(m[2]) + '</span>' + escapeHtml(m[3]);
+}
+function getByPath(obj, path) { return path.split(".").reduce((o, k) => (o ? o[k] : undefined), obj); }
+
+function getStoredLang() {
+  try {
+    const v = localStorage.getItem(STORAGE_KEY);
+    if (v === "en" || v === "sr" || v === "ru") return v;
+  } catch {}
+  const b = (navigator.language || "").slice(0, 2).toLowerCase();
+  if (b === "sr") return "sr";
+  if (b === "ru") return "ru";
+  return "en";
+}
+let currentLang = getStoredLang();
+let formSubmitted = false;
+
+function render() {
+  const t = T[currentLang];
+  document.documentElement.lang = currentLang;
+
+  // Simple text bindings.
+  document.querySelectorAll("[data-t]").forEach((el) => {
+    const v = getByPath(t, el.getAttribute("data-t"));
+    if (typeof v === "string") el.textContent = v;
+  });
+  // Split-title bindings (e.g. "A vehicle for [every] journey.").
+  document.querySelectorAll("[data-tt]").forEach((el) => {
+    const v = getByPath(t, el.getAttribute("data-tt"));
+    if (typeof v === "string") el.innerHTML = renderTitle(v);
+  });
+
+  // Why Us cards.
+  document.getElementById("whyGrid").innerHTML = t.whyUs.items.map((w) => `
+    <div class="why-card">
+      <span class="ico">${ICONS[w.icon]}</span>
+      <h3>${escapeHtml(w.title)}</h3>
+      <p class="desc">${escapeHtml(w.desc)}</p>
+    </div>
+  `).join("");
+
+  // Services list.
+  document.getElementById("servicesList").innerHTML = t.services.items.map((s) => `
+    <li class="service-row">
+      <span class="ico">${ICONS[s.icon]}</span>
+      <div>
+        <h3>${escapeHtml(s.title)}</h3>
+        <p class="desc">${escapeHtml(s.desc)}</p>
+      </div>
+    </li>
+  `).join("");
+
+  // Fleet hero (BMW) and side stack.
+  const [flagship, ...rest] = t.fleet.items;
+  document.getElementById("fleetHero").innerHTML = `
+    <div class="img-wrap">
+      <img src="${flagship.img}" alt="${escapeHtml(flagship.name)}" loading="lazy" />
+      <div class="tag">${escapeHtml(t.fleet.flagshipTag)}</div>
+    </div>
+    <div class="info">
+      <h3>${escapeHtml(flagship.name)}</h3>
+      <p class="desc">${escapeHtml(flagship.desc)}</p>
+      <div class="hero-pax"><span class="gold">${ICONS.users}</span>${escapeHtml(t.fleet.upTo.replace("{n}", flagship.pax))}</div>
+    </div>
+  `;
+  document.getElementById("fleetSide").innerHTML = rest.map((v) => `
+    <div class="fleet-card">
+      <div class="img-wrap"><img src="${v.img}" alt="${escapeHtml(v.name)}" loading="lazy" /></div>
+      <div class="info">
+        <h3>${escapeHtml(v.name)}</h3>
+        <p class="desc">${escapeHtml(v.desc)}</p>
+        <div class="pax"><span class="gold">${ICONS.users}</span>${escapeHtml(t.fleet.upTo.replace("{n}", v.pax))}</div>
+      </div>
+    </div>
+  `).join("");
+
+  // Rates list.
+  document.getElementById("ratesList").innerHTML = t.rates.items.map((r) => `
+    <li class="rate-row">
+      <div class="rate-mid">
+        <span class="rate-name">${escapeHtml(r.name)}</span>
+        ${r.sub ? `<span class="rate-sub">${escapeHtml(r.sub)}</span>` : ""}
+      </div>
+      <div class="rate-price">
+        <span class="amount">${escapeHtml(r.price)}</span>
+        ${r.unit ? `<span class="unit">${escapeHtml(r.unit)}</span>` : ""}
+      </div>
+    </li>
+  `).join("");
+
+  // Trusted grid.
+  document.getElementById("trustedGrid").innerHTML = t.trustedBy.items.map((it) => `
+    <div class="trusted-item">
+      <span class="ico">${ICONS[it.icon]}</span>
+      <span class="label">${escapeHtml(it.label)}</span>
+    </div>
+  `).join("");
+
+  renderQuote();
+  renderLangUI();
+}
+
+function renderLangUI() {
+  const cur = LANGS.find((l) => l.code === currentLang);
+  ["langCurrentFlag", "langCurrentFlagMobile"].forEach((id) => {
+    const el = document.getElementById(id); if (el) el.textContent = cur.flag;
+  });
+  ["langCurrentLabel", "langCurrentLabelMobile"].forEach((id) => {
+    const el = document.getElementById(id); if (el) el.textContent = cur.label;
+  });
+  const menuHtml = LANGS.map((l) => `
+    <li><button class="lang-item ${l.code === currentLang ? "active" : ""}" data-lang="${l.code}">
+      <span style="display:inline-flex;align-items:center;gap:0.5rem;"><span class="lang-flag">${l.flag}</span><span>${l.label}</span></span>
+      <span class="check-icon gold">${ICONS.check}</span>
+    </button></li>
+  `).join("");
+  ["langMenu", "langMenuMobile"].forEach((id) => {
+    const el = document.getElementById(id); if (el) el.innerHTML = menuHtml;
+  });
+  document.querySelectorAll(".lang-item").forEach((btn) => {
+    btn.addEventListener("click", () => { setLang(btn.getAttribute("data-lang")); closeAllLangMenus(); });
+  });
+}
+
+function renderQuote() {
+  const t = T[currentLang];
+  const wrap = document.getElementById("quoteState");
+  if (formSubmitted) {
+    wrap.innerHTML = `
+      <div class="success-card">
+        <div class="check-bubble">${ICONS.checkBig}</div>
+        <h3>${escapeHtml(t.quote.receivedTitle)}</h3>
+        <p class="body">${escapeHtml(t.quote.receivedBody)}</p>
+        <button class="again" id="resetForm">${escapeHtml(t.quote.sendAnother)}</button>
+      </div>`;
+    document.getElementById("resetForm").addEventListener("click", () => { formSubmitted = false; renderQuote(); });
+  } else {
+    const paxOptions = [1,2,3,4,5,6,7].map(n => `<option value="${n}">${n}</option>`).join("");
+    wrap.innerHTML = `
+      <form class="quote-form" id="quoteForm" novalidate>
+        ${field(t.quote.fields.name, "name", "text", true)}
+        ${field(t.quote.fields.email, "email", "email", true)}
+        ${field(t.quote.fields.phone, "phone", "tel", true)}
+        <label><span class="field-label">${escapeHtml(t.quote.fields.pax)}</span>
+          <select class="field-select" name="pax" required>${paxOptions}</select>
+        </label>
+        ${field(t.quote.fields.from, "from", "text", true)}
+        ${field(t.quote.fields.to, "to", "text", true)}
+        <label class="field-full"><span class="field-label">${escapeHtml(t.quote.fields.date)}</span><input class="field-input" name="date" type="text" inputmode="numeric" placeholder="${escapeHtml(t.quote.datePlaceholder)}" required /></label>
+        <div class="submit-row">
+          <button type="submit" class="submit-btn">${escapeHtml(t.quote.send)} ${ICONS.arrowRight}</button>
+          <span class="or-call">${escapeHtml(t.quote.orCall)} <a href="tel:+381111234567">+381 11 123 4567</a></span>
+        </div>
+      </form>`;
+    document.getElementById("quoteForm").addEventListener("submit", (e) => { e.preventDefault(); formSubmitted = true; renderQuote(); });
+  }
+}
+
+function field(label, name, type, required, extra) {
+  return `<label>
+    <span class="field-label">${escapeHtml(label)}</span>
+    <input class="field-input" id="${name}" name="${name}" type="${type}" ${required ? "required" : ""} ${extra || ""} />
+  </label>`;
+}
+
+function setLang(code) {
+  currentLang = code;
+  try { localStorage.setItem(STORAGE_KEY, code); } catch {}
+  render();
+}
+
+function closeAllLangMenus() {
+  document.querySelectorAll(".lang-trigger").forEach((b) => b.classList.remove("open"));
+  document.querySelectorAll(".lang-menu").forEach((m) => m.classList.remove("open"));
+}
+
+function bindLangTrigger(triggerId, menuId) {
+  const trig = document.getElementById(triggerId);
+  const menu = document.getElementById(menuId);
+  if (!trig || !menu) return;
+  trig.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = menu.classList.contains("open");
+    closeAllLangMenus();
+    if (!isOpen) { menu.classList.add("open"); trig.classList.add("open"); }
+  });
+}
+bindLangTrigger("langTrigger", "langMenu");
+bindLangTrigger("langTriggerMobile", "langMenuMobile");
+document.addEventListener("click", (e) => { if (!e.target.closest(".lang-wrap")) closeAllLangMenus(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAllLangMenus(); });
+
+const menuBtn = document.getElementById("menuBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+let menuOpen = false;
+menuBtn.addEventListener("click", () => {
+  menuOpen = !menuOpen;
+  mobileMenu.classList.toggle("open", menuOpen);
+  document.getElementById("menuIcon").outerHTML = menuOpen ? ICONS.close : ICONS.menu;
+});
+document.querySelectorAll(".mob-close").forEach((a) => {
+  a.addEventListener("click", () => { menuOpen = false; mobileMenu.classList.remove("open"); });
+});
+
+const siteHeader = document.getElementById("siteHeader");
+function onScroll() { siteHeader.classList.toggle("scrolled", window.scrollY > 20); }
+window.addEventListener("scroll", onScroll);
+onScroll();
+
+render();
+</script>
+</body>
+</html>
